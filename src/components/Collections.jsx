@@ -3,7 +3,7 @@ const Collections = () => {
   const collections = ['Villas', 'Penthouses', 'Estates']
 
   return (
-    <div className="index" id="residences">
+    <div className="index" id="residences" data-reveal>
       {collections.map((item, index) => (
         <a
           href="#tour"
