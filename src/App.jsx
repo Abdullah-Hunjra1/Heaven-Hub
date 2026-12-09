@@ -1,24 +1,36 @@
-import React from 'react'
-import Header from './components/Header'
-import About from './components/About'
-import Projects from './components/Projects'
-import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
-import { ToastContainer } from 'react-toastify';
 
-import Footer from './components/Footer'
+import { useEffect } from 'react'
+
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Collections from './components/Collections'
+import FeaturedResidence from './components/FeaturedResidence'
+import PropertyWalkthrough from './components/PropertyWalkthrough'
 
 const App = () => {
+  useEffect(() => {
+    const loadScripts = async () => {
+      await import('./scripts/hero.js')
+      await import('./scripts/glass.js')
+      await import('./scripts/tour.js')
+      await import('./scripts/pager.js')
+    }
+
+    loadScripts().catch((error) => {
+      console.error('Template scripts failed to load:', error)
+    })
+  }, [])
+
   return (
-    <div className='w-full overflow-hidden'>
-      <ToastContainer />
-      <Header />
-      <About />
-      <Projects />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </div>
+    <main className="w-full overflow-x-clip">
+      <Hero>
+        <Navbar />
+        <Collections />
+        <FeaturedResidence />
+      </Hero>
+
+      <PropertyWalkthrough />
+    </main>
   )
 }
 
