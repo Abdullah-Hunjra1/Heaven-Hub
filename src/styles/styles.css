@@ -684,3 +684,122 @@ p { margin: 0; }
   .lede__link svg,
   .lede__link { transition: none; }
 }
+
+
+
+
+/* ---------- Heaven Hub responsive refinements ---------- */
+
+/* Tablet landscape and smaller laptops */
+@media (max-width: 960px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: clamp(19px, 2.5vw, 24px);
+  }
+
+  .index {
+    left: var(--pad-x);
+    right: var(--pad-x);
+    max-width: calc(100% - 2 * var(--pad-x));
+  }
+}
+
+/* Small laptops and tablets */
+@media (min-width: 601px) and (max-width: 760px) {
+  .foot {
+    gap: 14px;
+  }
+
+  .feature {
+    width: min(48%, 340px);
+  }
+
+  .lede {
+    max-width: 44%;
+    font-size: clamp(15px, 2vw, 18px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 680px;
+  }
+
+  .brand {
+    font-size: 20px;
+    letter-spacing: -0.04em;
+  }
+
+  .index {
+    top: calc(var(--pad-top) + 58px);
+    gap: 6px;
+  }
+
+  .index__row {
+    padding: 9px 11px;
+  }
+
+  .foot {
+    bottom: 18px;
+    gap: 12px;
+  }
+
+  .feature {
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .feature__price {
+    font-size: 16px;
+  }
+
+  .feature__go {
+    font-size: 13px;
+  }
+
+  .lede {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .mobile-menu {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .mobile-menu a {
+    padding: 12px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  :root {
+    --pad-x: 12px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .index__row {
+    padding: 8px 9px;
+  }
+
+  .index__label {
+    font-size: 13px;
+  }
+
+  .feature {
+    padding: 12px;
+  }
+
+  .lede {
+    font-size: 14px;
+  }
+}
